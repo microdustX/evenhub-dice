@@ -1,0 +1,25 @@
+{
+  "name": "orbit-dice-even",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5175 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "pack": "npm run build && evenhub pack app.json dist --sdk-ver 0.0.16 -o orbit-dice.ehpk",
+    "simulate": "evenhub-simulator http://127.0.0.1:5175 --automation-port 9898",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "test:sim": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "0.0.16"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "0.3.2",
+    "@evenrealities/evenhub-simulator": "0.9.5",
+    "typescript": "5.9.3",
+    "vite": "8.4.6"
+  }
+}
