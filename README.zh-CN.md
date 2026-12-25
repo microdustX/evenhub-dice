@@ -2,9 +2,9 @@
 
 **简体中文** · [日本語](README.ja.md) · [English](README.md)
 
-面向 **Even Realities G2** 智能眼镜的体感多面骰工具。通过镜腿触控、手机界面或校准后的头部动作投骰。基于 TypeScript、Vite 和 Even Hub SDK，手机端与眼镜端共享同一个物理状态。
+[![CI](https://github.com/microdustX/evenhub-dice/actions/workflows/ci.yml/badge.svg)](https://github.com/microdustX/evenhub-dice/actions/workflows/ci.yml)
 
-> **进度：** v0.1.0 已于 2026 年 12 月 25 日提交 Even Hub 审核。已完成模拟器验证，尚待真机验收；头动体感属于实验性功能。
+面向 **Even Realities G2** 智能眼镜的桌游多面骰工具。通过镜腿触控、手机界面或校准后的头部动作投骰。基于 TypeScript、Vite 和 Even Hub SDK，手机端与眼镜端共享同一个物理状态。
 
 ## 实际截图
 
@@ -19,12 +19,12 @@
 | **百分骰 D100** | **眼镜端选骰菜单** |
 | ![眼镜端百分骰](docs/screenshots/glasses-d100.png) | ![选骰菜单](docs/screenshots/glasses-menu.png) |
 
-以上均为官方 Even Hub 模拟器的真实截图；眼镜 HUD PNG 为 576 × 288，保留原始透明度。手机端截图为日语界面，不是真机拍摄照片。
+Even Hub 模拟器中的手机与眼镜端效果。
 
 ## 功能亮点
 
 - 支持 D4、D6 普通点阵及数字线框版、D8、D10、D12、D20、D100。
-- 普通 D6 默认 1–4 颗；开启「更多骰子」后支持 1–6 颗。其他多面骰默认单颗，开启后支持 1–4 颗；D100 固定由两颗十面骰组成。
+- 可通过眼镜轮盘菜单或手机界面选择骰型与颗数。
 - 支持头动方向校准、左右及上下独立反转、三档灵敏度；没有 IMU 时可使用触控和手机操作。
 - 轻量 3D 矢量投影、2D 碰撞、滚动减速和落正结算；使用 Web Crypto 拒绝采样产生均匀随机值，动画与续投不改变已抽取的点数。
 - 支持中、英、日三语界面，按骰型和颗数保留本次会话最近 8 次结果，本地存储设置；应用无需外部账号、API Key、服务器或联网权限。
@@ -49,7 +49,7 @@
 ```sh
 npm ci
 npm run check     # TypeScript 类型检查
-npm test          # 39 项自动化测试
+npm test          # 运行自动化测试
 npm run build     # 构建网页应用
 npm run pack      # 输出 orbit-dice.ehpk
 ```
@@ -79,14 +79,14 @@ npm run simulate  # 官方模拟器，自动化端口 9898
 
 手机与眼镜使用同一份物理状态；物理循环标称 20ms。眼镜 576 × 240 渲染区域分为四块 288 × 120 图块，底部 48 像素显示点数和提示。对图块进行灰度量化、变化检测，串行发送必要更新且合并过时帧。
 
-## 验证状态与限制
+## 测试
 
-39 项自动化测试通过，官方模拟器已实际验证多颗 D6、D20、D100 等交互路径。真实 G2/R1 的 IMU 单位与轴向、起掷误触、蓝牙性能、锁屏与后台运行仍需真机验证，不能将模拟器表现当作硬件实测。
+[GitHub Actions](https://github.com/microdustX/evenhub-dice/actions) 自动运行类型检查、单元测试与生产构建。模拟器覆盖范围及实机兼容性检查见 [验证说明](docs/VALIDATION.md#简体中文)。
 
 ## 隐私与来源
 
 本地处理动作传感器数据，保存校准及偏好设置，近期结果仅驻留于内存；不向外部服务发送上述数据。应用不实现登录、广告或数据分析。
 
-本项目为 [雷鸟独立版本](https://github.com/microdustX/rayneo-dice) 的 Even Hub 移植版。使用官方 [Even Hub 模板](https://github.com/even-realities/evenhub-templates) 与 SDK，第三方许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。原创应用代码权利仍由作者保留；第三方许可并不代表整个项目的授权。
+本项目为 [雷鸟独立版本](https://github.com/microdustX/rayneo-dice) 的 Even Hub 移植版。使用官方 [Even Hub 模板](https://github.com/even-realities/evenhub-templates) 与 SDK，第三方许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。原创应用代码 © microdustX，第三方许可与署名详见上述文档。
 
 [Even Hub 开发文档](https://hub.evenrealities.com/docs/get-started/overview) · [设备 API](https://hub.evenrealities.com/docs/build/device-apis) · [上架规范](https://hub.evenrealities.com/docs/ship/app-submission)
